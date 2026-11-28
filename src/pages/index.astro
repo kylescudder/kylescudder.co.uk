@@ -99,7 +99,10 @@ const contacts = [
           <div>
             {featuredProjects.map((project) => (
               <a href={project.HREF} aria-label={project.TEXT}>
-                {project.TEXT}
+                <span>{project.TEXT}</span>
+                <small>
+                  {project.DESCRIPTION} {project.UPDATE}
+                </small>
               </a>
             ))}
           </div>
@@ -424,6 +427,16 @@ const contacts = [
     padding: 7px 9px;
     color: #11130f;
     font-size: 12px;
+  }
+
+  .panel-projects a {
+    width: 100%;
+  }
+
+  .panel-projects small {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.5;
   }
 
   .panel-now p {

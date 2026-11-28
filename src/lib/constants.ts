@@ -1,4 +1,4 @@
-import type { Links, Page } from './types'
+import type { Page } from './types'
 
 // Work Page
 export const WORK: Page = {
@@ -17,34 +17,41 @@ export const LINKS = {
 }
 
 // ProjectsPage
-export const PROJECTS: Links = [
+export const PROJECTS = [
   {
-    TEXT: 'LGTM',
-    HREF: 'https://github.com/kylescudder/lgtm'
+    TEXT: 'Diald',
+    HREF: 'https://github.com/kylescudder/dialdclub',
+    DESCRIPTION:
+      'An offline-first iOS coffee journal for beans, brews and tasting notes.',
+    UPDATE:
+      'Merged: account-isolated offline storage and sharing invite acceptance.'
   },
   {
-    TEXT: 'Balm',
-    HREF: 'https://github.com/kylescudder/balm'
+    TEXT: 'Deadwax Club',
+    HREF: 'https://github.com/kylescudder/deadwaxclub',
+    DESCRIPTION:
+      'An offline-first iOS app for vinyl collections, wishlists and shared lists.',
+    UPDATE:
+      'Merged: account-isolated offline storage and sharing invite acceptance.'
   },
   {
-    TEXT: 'Spark Plug',
-    HREF: 'https://github.com/kylescudder/spark-plug'
+    TEXT: 'Moss',
+    HREF: 'https://github.com/kylescudder/moss',
+    DESCRIPTION: 'An iOS trip planner with shared itineraries.',
+    UPDATE: 'Merged: whole-trip maps, transport routes and visit progress.'
   },
   {
-    TEXT: 'Spark Plug Raycast',
-    HREF: 'https://github.com/kylescudder/spark-plug-raycast'
+    TEXT: 'Paddock',
+    HREF: 'https://github.com/kylescudder/paddock',
+    DESCRIPTION: 'A calendar-aware Formula 1 artwork library and image studio.',
+    UPDATE: 'Merged: sign-in page and email-code form regression tests.'
   },
   {
-    TEXT: 'Dead Wax Club',
-    HREF: 'https://github.com/kylescudder/deadwaxclub'
-  },
-  {
-    TEXT: 'Recipe Saver',
-    HREF: 'https://github.com/kylescudder/recipe-saver'
-  },
-  {
-    TEXT: 'Diald Club',
-    HREF: 'https://github.com/kylescudder/dialdclub'
+    TEXT: 'Spotify TUI',
+    HREF: 'https://github.com/kylescudder/spotify-tui',
+    DESCRIPTION: 'A terminal Spotify interface powered by spotifyd.',
+    UPDATE:
+      'Merged: release safety checks. In progress: TOML error regression tests.'
   }
 ]
 
