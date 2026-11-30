@@ -19,12 +19,12 @@ export const LINKS = {
 // ProjectsPage
 export const PROJECTS = [
   {
-    TEXT: 'Diald',
-    HREF: 'https://github.com/kylescudder/dialdclub',
+    TEXT: 'Moss',
+    HREF: 'https://github.com/kylescudder/moss',
     DESCRIPTION:
-      'An offline-first iOS coffee journal for beans, brews and tasting notes.',
+      'An iOS travel companion for planning shared trips and itineraries.',
     UPDATE:
-      'Merged: account-isolated offline storage and sharing invite acceptance.'
+      'Merged: Apple Maps transport routes with travel-time estimates, and unlimited plan photos with favourites.'
   },
   {
     TEXT: 'Deadwax Club',
@@ -32,26 +32,31 @@ export const PROJECTS = [
     DESCRIPTION:
       'An offline-first iOS app for vinyl collections, wishlists and shared lists.',
     UPDATE:
-      'Merged: account-isolated offline storage and sharing invite acceptance.'
+      'Merged: shared sharing core, Apple sign-in name fix and PostHog in place of Sentry. In progress: one PostHog project across the apps.'
   },
   {
-    TEXT: 'Moss',
-    HREF: 'https://github.com/kylescudder/moss',
-    DESCRIPTION: 'An iOS trip planner with shared itineraries.',
-    UPDATE: 'Merged: whole-trip maps, transport routes and visit progress.'
-  },
-  {
-    TEXT: 'Paddock',
-    HREF: 'https://github.com/kylescudder/paddock',
-    DESCRIPTION: 'A calendar-aware Formula 1 artwork library and image studio.',
-    UPDATE: 'Merged: sign-in page and email-code form regression tests.'
-  },
-  {
-    TEXT: 'Spotify TUI',
-    HREF: 'https://github.com/kylescudder/spotify-tui',
-    DESCRIPTION: 'A terminal Spotify interface powered by spotifyd.',
+    TEXT: 'Diald',
+    HREF: 'https://github.com/kylescudder/dialdclub',
+    DESCRIPTION:
+      'An offline-first iOS coffee journal for beans, brews and tasting notes.',
     UPDATE:
-      'Merged: release safety checks. In progress: TOML error regression tests.'
+      'Merged: complimentary access in shared billing, Apple sign-in name fix and PostHog in place of Sentry. In progress: one PostHog project across the apps.'
+  },
+  {
+    TEXT: 'Big Day Planner',
+    HREF: 'https://github.com/kylescudder/big-day-planner',
+    DESCRIPTION:
+      'A wedding RSVP site where guests reply, choose menus and request songs.',
+    UPDATE:
+      'Merged: guest-list layout fixes for mobile and a wrong-password sign-in test.'
+  },
+  {
+    TEXT: 'The Date Pot',
+    HREF: 'https://github.com/kylescudder/the-date-pot',
+    DESCRIPTION:
+      'A shared list of films, places to eat, things to do, coffee shops and vinyl for couples.',
+    UPDATE:
+      'Merged: route modules split from React views, and a password sign-in journey test.'
   }
 ]
 
