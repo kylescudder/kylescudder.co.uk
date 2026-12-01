@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/react": "7.1.1",
+    "@astrojs/react": "7.1.9",
     "@tabler/icons-react": "3.49.0",
     "@tailwindcss/vite": "4.3.3",
     "astro": "7.4.2",
