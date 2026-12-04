@@ -14,7 +14,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "test:e2e": "playwright test",
+    "test:e2e": "bun e2e/run.ts",
+    "test:e2e:image": "bash scripts/e2e-image.sh",
+    "test:markers": "bun scripts/check-test-markers.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"

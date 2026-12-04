@@ -13,3 +13,4 @@ deploy/receiver
 .env*
 playwright-report
 test-results
+artifacts

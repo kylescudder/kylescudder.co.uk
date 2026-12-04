@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('home page introduces Kyle and his experience', async ({ page }) => {
   await page.goto('/')
@@ -35,4 +35,21 @@ test('unknown pages show the 404 page', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Page not found' })
   ).toBeVisible()
+})
+
+test('home page shares a description and a preview image', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /back end developer/i
+  )
+  const ogImage = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute('content')
+  expect(new URL(ogImage!).pathname).toBe('/me.png')
+
+  const image = await page.request.get(new URL(ogImage!).pathname)
+  expect(image.status()).toBe(200)
+  expect(image.headers()['content-type']).toContain('image/png')
 })

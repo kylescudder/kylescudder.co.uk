@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Builds the production image, serves it on a free loopback port and runs the
+# browser suite plus Caddy-specific checks against it. The container is always
+# removed. Usage: bash scripts/e2e-image.sh [revision]
+set -euo pipefail
+
+revision="${1:-$(git rev-parse HEAD)}"
+name="kylescudder-site-e2e-$$"
+image="kylescudder-site:e2e-$$"
+out="artifacts/e2e-image"
+
+cleanup() {
+  docker rm -f "$name" >/dev/null 2>&1 || true
+  docker image rm "$image" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+rm -rf "$out"
+mkdir -p "$out"
+docker build -t "$image" --build-arg PORTFOLIO_REVISION="$revision" .
+docker run -d --name "$name" --read-only --cap-drop ALL \
+  --security-opt no-new-privileges:true -p 127.0.0.1::8080 "$image" >/dev/null
+port="$(docker port "$name" 8080/tcp | head -n 1 | sed 's/.*://')"
+base="http://127.0.0.1:$port"
+
+for _ in $(seq 1 30); do
+  curl -fsS "$base/healthz" >/dev/null 2>&1 && break
+  sleep 1
+done
+
+fail() {
+  echo "Production server check failed: $1" >&2
+  exit 1
+}
+header() { curl -sS -o /dev/null -D - "${@:2}" "$base$1" | tr -d '\r'; }
+
+[ "$(curl -fsS "$base/healthz")" = "{\"ok\":true,\"revision\":\"$revision\"}" ] ||
+  fail '/healthz does not report the built revision'
+header /healthz | grep -qix 'cache-control: no-store' ||
+  fail '/healthz is cacheable'
+header / | grep -qix "x-portfolio-revision: $revision" ||
+  fail 'pages do not carry the revision header'
+redirect="$(header '/projects?x=1' -H 'Host: www.kylescudder.co.uk')"
+echo "$redirect" | grep -q '^HTTP/[0-9.]* 301' || fail 'www does not redirect with 301'
+echo "$redirect" | grep -qix 'location: https://kylescudder.co.uk/projects?x=1' ||
+  fail 'www redirect drops the path or query'
+asset="$(curl -fsS "$base/" | grep -o '/_astro/[^"'"'"' )]*' | head -n 1)"
+[ -n "$asset" ] || fail 'home page references no /_astro/ asset'
+header "$asset" | grep -qi '^cache-control: .*immutable' ||
+  fail "$asset is not cached as immutable"
+echo 'Production server checks passed.'
+
+E2E_BASE_URL="$base" \
+  E2E_RESULTS_FILE="$out/results.json" \
+  E2E_REPORT_DIR="$out/playwright-report" \
+  E2E_OUTPUT_DIR="$out/test-results" \
+  bun run test:e2e

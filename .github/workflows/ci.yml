@@ -50,13 +50,21 @@ jobs:
           bun-version: 1.4.5
       - name: Install dependencies
         run: HUSKY=0 bun install --frozen-lockfile
+      - name: Reject focused or skipped tests
+        run: bun run test:markers
       - name: Install Chromium
         run: bunx --no-install playwright install --with-deps chromium
-      - name: Run end-to-end tests
+      - name: Run end-to-end tests against astro preview
         run: |
           set -o pipefail
           mkdir -p artifacts/e2e-ci
           bun run test:e2e 2>&1 | tee artifacts/e2e-ci/run.log
+      - name: Run end-to-end tests against the production image
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e2e-ci
+          bun run test:e2e:image "$GITHUB_SHA" 2>&1 | tee artifacts/e2e-ci/image-run.log
       - name: Save test reports and evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -66,4 +74,4 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            artifacts/e2e-ci/
+            artifacts/
