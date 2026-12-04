@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - name: Typecheck, build and check formatting
         run: |
-          docker run --rm -e HUSKY=0 -e CI=true -e ASTRO_TELEMETRY_DISABLED=1 -e BUN_CONFIG_MAX_HTTP_REQUESTS=8 -v "$PWD:/app" -w /app oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d sh -c 'bun install --frozen-lockfile && bun run typecheck && bun run build && bun run format:check'
+          docker run --rm -e HUSKY=0 -e CI=true -e ASTRO_TELEMETRY_DISABLED=1 -e BUN_CONFIG_MAX_HTTP_REQUESTS=8 -v "$PWD:/app" -w /app oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 sh -c 'bun install --frozen-lockfile && bun run typecheck && bun run build && bun run format:check'
       - name: Test deployment hooks
         run: python3 -B -m unittest discover -s deploy -p 'test_*.py'
       - name: Test webhook receiver
