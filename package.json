@@ -52,7 +52,7 @@
     "*": "prettier --check --ignore-unknown"
   },
   "overrides": {
-    "@babel/core": "7.29.16",
+    "@babel/core": "7.29.17",
     "rollup": "4.68.9",
     "smol-toml": "1.9.1",
     "svgo": "4.0.1",
