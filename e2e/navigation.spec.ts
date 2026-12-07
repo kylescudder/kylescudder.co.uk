@@ -33,7 +33,7 @@ test('the scroll shortcut jumps to the profile details on desktop only', async (
   ).toBeInViewport()
 })
 
-test('the page never scrolls sideways, even with every role expanded', async ({
+test('no content is wider than the page, even with every role expanded', async ({
   page
 }) => {
   await page.goto('/')
@@ -50,4 +50,13 @@ test('the page never scrolls sideways, even with every role expanded', async ({
       () => document.documentElement.scrollWidth <= innerWidth
     )
   ).toBe(true)
+
+  // The experience section clips its overflow, so the page width alone would
+  // miss duties or titles cut off at the edge. Check each role's own content.
+  const clipped = await roles.evaluateAll((items) =>
+    items
+      .filter((item) => item.scrollWidth > item.clientWidth)
+      .map((item) => item.querySelector('.summary-title')?.textContent)
+  )
+  expect(clipped, 'roles whose content is cut off').toEqual([])
 })
