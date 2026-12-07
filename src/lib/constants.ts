@@ -11,44 +11,44 @@ export const LINKS = {
 // ProjectsPage
 export const PROJECTS = [
   {
-    TEXT: 'Moss',
-    HREF: 'https://github.com/kylescudder/moss',
-    DESCRIPTION:
-      'An iOS travel companion for planning shared trips and itineraries.',
-    UPDATE:
-      'Merged: Apple Maps transport routes with travel-time estimates, and unlimited plan photos with favourites.'
-  },
-  {
-    TEXT: 'Deadwax Club',
-    HREF: 'https://github.com/kylescudder/deadwaxclub',
-    DESCRIPTION:
-      'An offline-first iOS app for vinyl collections, wishlists and shared lists.',
-    UPDATE:
-      'Merged: shared sharing core, Apple sign-in name fix and PostHog in place of Sentry. In progress: one PostHog project across the apps.'
-  },
-  {
-    TEXT: 'Diald',
-    HREF: 'https://github.com/kylescudder/dialdclub',
-    DESCRIPTION:
-      'An offline-first iOS coffee journal for beans, brews and tasting notes.',
-    UPDATE:
-      'Merged: complimentary access in shared billing, Apple sign-in name fix and PostHog in place of Sentry. In progress: one PostHog project across the apps.'
-  },
-  {
     TEXT: 'Big Day Planner',
     HREF: 'https://github.com/kylescudder/big-day-planner',
     DESCRIPTION:
       'A wedding RSVP site where guests reply, choose menus and request songs.',
     UPDATE:
-      'Merged: guest-list layout fixes for mobile and a wrong-password sign-in test.'
+      'Merged: wedding images moved to self-hosted S3-compatible storage, and sign-in refused for addresses outside the allowlist. In progress: a steadier landing-image upload test.'
   },
   {
-    TEXT: 'The Date Pot',
-    HREF: 'https://github.com/kylescudder/the-date-pot',
+    TEXT: 'Postroom',
+    HREF: 'https://github.com/kylescudder/postroom',
     DESCRIPTION:
-      'A shared list of films, places to eat, things to do, coffee shops and vinyl for couples.',
+      'A self-hosted email rules service with inbox previews and a record of every run.',
     UPDATE:
-      'Merged: route modules split from React views, and a password sign-in journey test.'
+      'Merged: first public release, per-user mail accounts, rules that run when new mail arrives, and Better Auth sign-in.'
+  },
+  {
+    TEXT: 'Cabmate',
+    HREF: 'https://github.com/kylescudder/cabmate',
+    DESCRIPTION:
+      'A Euro Truck Simulator 2 companion for tracking drives, finding friends on the map and listening to RadioMax.',
+    UPDATE:
+      'Merged: sign-in refused for addresses outside the allowlist. In progress: end-to-end tests for signed-in driver journeys, the telemetry agent and the broadcaster dashboard.'
+  },
+  {
+    TEXT: 'Sortarr',
+    HREF: 'https://github.com/kylescudder/sortarr',
+    DESCRIPTION:
+      'A Radarr backlog browser that lists missing films shortest first and sends batches to Radarr to search.',
+    UPDATE:
+      'Merged: sign-in required before every page renders, clearer errors when sign-in emails fail, and browser tests in WebKit with an iPhone profile.'
+  },
+  {
+    TEXT: 'Listarr',
+    HREF: 'https://github.com/kylescudder/listarr',
+    DESCRIPTION:
+      'A people-first TMDB film directory that creates import lists in Radarr.',
+    UPDATE:
+      'Merged: follow actors and directors in Radarr directly, hide people already followed, and require sign-in.'
   }
 ]
 
