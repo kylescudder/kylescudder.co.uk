@@ -1,4 +1,26 @@
+import type { Locator } from '@playwright/test'
 import { expect, test } from './fixtures'
+
+// Runs an action that toggles a role and returns whether the role is open once
+// the page's own toggle handling has finished, so a role that springs back
+// open (or shut) cannot pass on a momentary state.
+type WatchedDetails = HTMLDetailsElement & { nextToggle?: Promise<void> }
+
+async function settledOpenState(role: Locator, action: () => Promise<void>) {
+  await role.evaluate((details: WatchedDetails) => {
+    details.nextToggle = new Promise((resolve) =>
+      details.addEventListener('toggle', () => resolve(), { once: true })
+    )
+  })
+  await action()
+  return role.evaluate(async (details: WatchedDetails) => {
+    await details.nextToggle
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => setTimeout(resolve))
+    )
+    return details.open
+  })
+}
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
@@ -19,7 +41,9 @@ test('only the most recent role starts expanded', async ({ page }) => {
 
 test('an expanded role collapses again', async ({ page }) => {
   const role = page.locator('.experience-item').first()
-  await role.locator('summary').click()
+  expect(
+    await settledOpenState(role, () => role.locator('summary').click())
+  ).toBe(false)
 
   await expect(role).not.toHaveAttribute('open', '')
   await expect(role.locator('li').first()).toBeHidden()
@@ -30,11 +54,15 @@ test('roles open and close from the keyboard', async ({ page }) => {
   const summary = role.locator('summary')
 
   await summary.focus()
-  await page.keyboard.press('Enter')
+  expect(await settledOpenState(role, () => page.keyboard.press('Enter'))).toBe(
+    true
+  )
   await expect(role).toHaveAttribute('open', '')
   await expect(role.locator('li').first()).toBeVisible()
 
-  await page.keyboard.press('Space')
+  expect(await settledOpenState(role, () => page.keyboard.press('Space'))).toBe(
+    false
+  )
   await expect(role).not.toHaveAttribute('open', '')
   await expect(role.locator('li').first()).toBeHidden()
 })
