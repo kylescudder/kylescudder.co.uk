@@ -25,7 +25,7 @@
     },
   },
   "overrides": {
-    "@babel/core": "7.29.16",
+    "@babel/core": "7.29.19",
     "esbuild": "0.28.1",
     "mdast-util-to-hast": "13.2.2",
     "picomatch": "4.0.7",
