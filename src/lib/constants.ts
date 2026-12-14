@@ -11,20 +11,12 @@ export const LINKS = {
 // ProjectsPage
 export const PROJECTS = [
   {
-    TEXT: 'Big Day Planner',
-    HREF: 'https://github.com/kylescudder/big-day-planner',
+    TEXT: 'Little Paws',
+    HREF: 'https://github.com/kylescudder/little-paws',
     DESCRIPTION:
-      'A wedding RSVP site where guests reply, choose menus and request songs.',
+      'A warm pixel-art café management game for iPhone and iPad, run with a team of cats.',
     UPDATE:
-      'Merged: wedding images moved to self-hosted S3-compatible storage, and sign-in refused for addresses outside the allowlist. In progress: a steadier landing-image upload test.'
-  },
-  {
-    TEXT: 'Postroom',
-    HREF: 'https://github.com/kylescudder/postroom',
-    DESCRIPTION:
-      'A self-hosted email rules service with inbox previews and a record of every run.',
-    UPDATE:
-      'Merged: first public release, per-user mail accounts, rules that run when new mail arrives, and Better Auth sign-in.'
+      'Merged: the first version of the game, customisable furniture, floors and walls, café expansion, a main menu and first-day tutorial, guests and staff jobs, a 30-recipe book and a neighbour scrapbook. In progress: an optional calendar of celebrations.'
   },
   {
     TEXT: 'Cabmate',
@@ -32,23 +24,31 @@ export const PROJECTS = [
     DESCRIPTION:
       'A Euro Truck Simulator 2 companion for tracking drives, finding friends on the map and listening to RadioMax.',
     UPDATE:
-      'Merged: sign-in refused for addresses outside the allowlist. In progress: end-to-end tests for signed-in driver journeys, the telemetry agent and the broadcaster dashboard.'
+      'Merged: drivers still on placeholder usernames can save profile changes, the Windows agent is tested against real shared memory, test runs fail when tests go missing or are skipped, and unknown addresses show a not-found page.'
   },
   {
-    TEXT: 'Sortarr',
-    HREF: 'https://github.com/kylescudder/sortarr',
+    TEXT: 'Yap',
+    HREF: 'https://github.com/kylescudder/yap',
     DESCRIPTION:
-      'A Radarr backlog browser that lists missing films shortest first and sends batches to Radarr to search.',
+      'Local-first voice dictation for macOS and Arch Linux, with on-device transcription and cleanup.',
     UPDATE:
-      'Merged: sign-in required before every page renders, clearer errors when sign-in emails fail, and browser tests in WebKit with an iPhone profile.'
+      'Merged: tests for model checksum verification and CLI help and validation, fixes for end-to-end test races found by a mutation sweep, and a higher Rust test floor.'
   },
   {
-    TEXT: 'Listarr',
-    HREF: 'https://github.com/kylescudder/listarr',
+    TEXT: 'Diald',
+    HREF: 'https://github.com/kylescudder/dialdclub',
     DESCRIPTION:
-      'A people-first TMDB film directory that creates import lists in Radarr.',
+      'An offline-first iOS coffee journal for beans, extractions, tasting notes and brew stats.',
     UPDATE:
-      'Merged: follow actors and directors in Radarr directly, hide people already followed, and require sign-in.'
+      'Merged: release preparation and archive checks moved into app hooks so the shared TestFlight pipeline also serves offline apps, and simulator checks moved to the xcode-27 runner with a 60-minute limit.'
+  },
+  {
+    TEXT: 'Deadwax Club',
+    HREF: 'https://github.com/kylescudder/deadwaxclub',
+    DESCRIPTION:
+      'An offline-first iOS app for vinyl collections, wishlists, price tracking and shared record lists.',
+    UPDATE:
+      'Merged: release preparation and archive checks moved into app hooks in the shared TestFlight pipeline, and simulator checks moved to the xcode-27 runner.'
   }
 ]
 
