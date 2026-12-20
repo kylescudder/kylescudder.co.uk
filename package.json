@@ -47,7 +47,7 @@
     "rollup": "4.68.9",
     "smol-toml": "1.9.1",
     "svgo": "4.1.0",
-    "esbuild": "0.28.1",
+    "esbuild": "0.28.2",
     "mdast-util-to-hast": "13.2.2",
     "picomatch": "4.0.7"
   }
