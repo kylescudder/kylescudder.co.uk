@@ -16,23 +16,7 @@ export const PROJECTS = [
     DESCRIPTION:
       'A warm pixel-art café management game for iPhone and iPad, run with a team of cats.',
     UPDATE:
-      'Merged: the first version of the game, customisable furniture, floors and walls, café expansion, a main menu and first-day tutorial, guests and staff jobs, a 30-recipe book and a neighbour scrapbook. In progress: an optional calendar of celebrations.'
-  },
-  {
-    TEXT: 'Cabmate',
-    HREF: 'https://github.com/kylescudder/cabmate',
-    DESCRIPTION:
-      'A Euro Truck Simulator 2 companion for tracking drives, finding friends on the map and listening to RadioMax.',
-    UPDATE:
-      'Merged: drivers still on placeholder usernames can save profile changes, the Windows agent is tested against real shared memory, test runs fail when tests go missing or are skipped, and unknown addresses show a not-found page.'
-  },
-  {
-    TEXT: 'Yap',
-    HREF: 'https://github.com/kylescudder/yap',
-    DESCRIPTION:
-      'Local-first voice dictation for macOS and Arch Linux, with on-device transcription and cleanup.',
-    UPDATE:
-      'Merged: tests for model checksum verification and CLI help and validation, fixes for end-to-end test races found by a mutation sweep, and a higher Rust test floor.'
+      'Merged: personal visits and friendships for the café cats, service planning with forecasts, training and guest reviews, a neighbourhood map with community projects, post and stamps, an original offline soundscape, and save slots with a creative sandbox, photo mode, outside spaces and saved layouts. In progress: patio tables that seat guests, who move indoors when it rains.'
   },
   {
     TEXT: 'Diald',
@@ -40,7 +24,23 @@ export const PROJECTS = [
     DESCRIPTION:
       'An offline-first iOS coffee journal for beans, extractions, tasting notes and brew stats.',
     UPDATE:
-      'Merged: release preparation and archive checks moved into app hooks so the shared TestFlight pipeline also serves offline apps, and simulator checks moved to the xcode-27 runner with a 60-minute limit.'
+      'Merged: the first end-to-end tests, with 26 backend journeys against a disposable copy of the production stack and 4 native app journeys, plus test-result checks shared with Deadwax, Moss and Balm. In progress: a higher PowerSync database connection limit, realigned shared infrastructure files and the same test check before TestFlight releases.'
+  },
+  {
+    TEXT: 'Moss',
+    HREF: 'https://github.com/kylescudder/moss',
+    DESCRIPTION:
+      'A native iOS travel app for planning trips, day-by-day itineraries and shared plans, with offline sync.',
+    UPDATE:
+      'Merged: end-to-end journeys for the app, API and sync against the real stack, CI that fails on skipped, dropped or missing tests, and the shared iOS release pipeline. In progress: a higher PowerSync database connection limit and realigned shared infrastructure files.'
+  },
+  {
+    TEXT: 'Recipe Saver',
+    HREF: 'https://github.com/kylescudder/recipe-saver',
+    DESCRIPTION:
+      'A shared household collection of website recipes and cookbook page references.',
+    UPDATE:
+      'Merged: browser tests for sessions, sign-in, household sharing and server failures, a fix for being sent back to sign-in after signing in from the profile page, sign-out when the server refuses a session, and a lint fix for the profile photo test.'
   },
   {
     TEXT: 'Deadwax Club',
@@ -48,7 +48,7 @@ export const PROJECTS = [
     DESCRIPTION:
       'An offline-first iOS app for vinyl collections, wishlists, price tracking and shared record lists.',
     UPDATE:
-      'Merged: release preparation and archive checks moved into app hooks in the shared TestFlight pipeline, and simulator checks moved to the xcode-27 runner.'
+      'Merged: CI fails when tests are skipped, dropped or focused, using result checks now shared with Diald, Moss and Balm. In progress: a higher PowerSync database connection limit, shared infrastructure files realigned with Diald and Moss, and TestFlight releases held to the same test check.'
   }
 ]
 
