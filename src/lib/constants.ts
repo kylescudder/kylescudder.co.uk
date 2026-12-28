@@ -16,39 +16,38 @@ export const PROJECTS = [
     DESCRIPTION:
       'A warm pixel-art café management game for iPhone and iPad, run with a team of cats.',
     UPDATE:
-      'Merged: personal visits and friendships for the café cats, service planning with forecasts, training and guest reviews, a neighbourhood map with community projects, post and stamps, an original offline soundscape, and save slots with a creative sandbox, photo mode, outside spaces and saved layouts. In progress: patio tables that seat guests, who move indoors when it rains.'
+      'Merged: patio tables that seat guests, who move indoors when it rains. In progress: larger tap targets with panels kept clear of the dock, and iOS UI tests that run each test class in its own process.'
   },
   {
-    TEXT: 'Diald',
-    HREF: 'https://github.com/kylescudder/dialdclub',
+    TEXT: 'Postarr',
+    HREF: 'https://github.com/kylescudder/postarr',
     DESCRIPTION:
-      'An offline-first iOS coffee journal for beans, extractions, tasting notes and brew stats.',
+      'A portrait cinema display for Emby, showing the poster, title and progress of whatever is playing.',
     UPDATE:
-      'Merged: the first end-to-end tests, with 26 backend journeys against a disposable copy of the production stack and 4 native app journeys, plus test-result checks shared with Deadwax, Moss and Balm. In progress: a higher PowerSync database connection limit, realigned shared infrastructure files and the same test check before TestFlight releases.'
+      'New this week: the poster display with per-device playback and server-side settings, member sign-in and profiles, browser tests, a container image published from CI, and deployment from the shared Compose stack.'
   },
   {
-    TEXT: 'Moss',
-    HREF: 'https://github.com/kylescudder/moss',
-    DESCRIPTION:
-      'A native iOS travel app for planning trips, day-by-day itineraries and shared plans, with offline sync.',
+    TEXT: 'Docker Compose',
+    HREF: 'https://github.com/kylescudder/docker-compose',
+    DESCRIPTION: 'My Docker Compose files for the apps I self-host.',
     UPDATE:
-      'Merged: end-to-end journeys for the app, API and sync against the real stack, CI that fails on skipped, dropped or missing tests, and the shared iOS release pipeline. In progress: a higher PowerSync database connection limit and realigned shared infrastructure files.'
+      'Merged: Postarr joined the media stack alongside Trackarr, with configuration, update and rollback notes.'
   },
   {
-    TEXT: 'Recipe Saver',
-    HREF: 'https://github.com/kylescudder/recipe-saver',
+    TEXT: 'Trackarr',
+    HREF: 'https://github.com/kylescudder/trackarr',
     DESCRIPTION:
-      'A shared household collection of website recipes and cookbook page references.',
+      'An Emby watch history drawn as a timeline: who watched what, and for how long.',
     UPDATE:
-      'Merged: browser tests for sessions, sign-in, household sharing and server failures, a fix for being sent back to sign-in after signing in from the profile page, sign-out when the server refuses a session, and a lint fix for the profile photo test.'
+      'Merged: films paused several times now keep their full watch time instead of ending at the first pause.'
   },
   {
-    TEXT: 'Deadwax Club',
-    HREF: 'https://github.com/kylescudder/deadwaxclub',
+    TEXT: 'Postroom',
+    HREF: 'https://github.com/kylescudder/postroom',
     DESCRIPTION:
-      'An offline-first iOS app for vinyl collections, wishlists, price tracking and shared record lists.',
+      'A private workspace for email rules, inbox previews and a record of every sorting decision.',
     UPDATE:
-      'Merged: CI fails when tests are skipped, dropped or focused, using result checks now shared with Diald, Moss and Balm. In progress: a higher PowerSync database connection limit, shared infrastructure files realigned with Diald and Moss, and TestFlight releases held to the same test check.'
+      'Merged: an unconfirmed move now holds back only that email instead of every sweep, with automatic reconciliation and a Problems page for held emails, failed sweeps and account errors.'
   }
 ]
 
